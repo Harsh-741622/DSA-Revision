@@ -188,6 +188,67 @@ Therefore, *To avoid this we use StringBuilder method where we build a string us
 // 7 8 9 10
 // 11 12 13 14 15 
 
+// # 1.4.8. 0-1(Binary) Triangle pattern :
+
+// 1
+// 01
+// 101
+// 0101
+// 10101
+
+// # 1.4.9. Butterfly pattern :
+
+// *      *
+// **    **
+// ***  ***
+// ********
+// ********
+// ***  ***
+// **    **
+// *      *
+
+// # 1.4.10. Solid rhombus pattern :
+
+//     *****
+//    *****
+//   ***** 
+//  ***** 
+// *****
+
+// # 1.4.11. Hollow rhombus pattern :
+
+//     *****
+//    *   *
+//   *   *
+//  *   *
+// *****
+
+// # 1.4.12. Diamond pattern :
+
+//    *
+//   ***
+//  *****
+// *******
+//  *****
+//   ***
+//    *
+
+// # 1.4.13. Number pyramid pattern :
+
+//     1 
+//    2 2 
+//   3 3 3 
+//  4 4 4 4 
+// 5 5 5 5 5
+
+// # 1.4.14. Palindromic pattern with number pattern :
+
+//     1
+//    212
+//   32123
+//  4321234
+// 543212345
+
 
     public static void invertedStar(int n) {
         for (int i = n; i > 0; i--) {
@@ -281,4 +342,199 @@ Therefore, *To avoid this we use StringBuilder method where we build a string us
             System.out.println();
         }
     }
+
+    public static void binaryTrianglePattern(int n) {
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= i; j++) {
+                if ((i + j) % 2 == 0) { // since all even place have 1 and odd have 0 
+                    System.out.print("1");
+                } else {
+                    System.out.print("0");
+                }
+            }
+            System.out.println();
+        }
+
+    }
+
+    public static void butterflyPattern(int n) {
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print("*");
+            }
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= i; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+        for (int i = n; i >= 1; i--) { // Reversing the upper part will give the lower part so just change the value of i from increasing to decreasing.
+            for (int j = 1; j <= i; j++) {
+                System.out.print("*");
+            }
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= i; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+
+    }
+
+    public static void solidRhombusPattern(int n) {
+        for (int i = 1; i <= n; i++) { // spaces 
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= n; j++) { // star square arranged after the spaces
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+    }
+
+    public static void hollowRhombusPattern(int n) {
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= n; j++) {
+                if (j == 1 || j == n || i == 1 || i == n) { // all the boundry element are star
+                    System.out.print("*");
+                } else {
+                    System.out.print(" ");
+                }
+            }
+            System.out.println();
+        }
+    }
+
+    public static void diamondPattern(int n) {
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= 2 * i - 1; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+        for (int i = n - 1; i >= 1; i--) {
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= 2 * i - 1; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+    }
+
+    public static void numberPyramidPattern(int n) {
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= i; j++) {
+                System.out.print(i + " ");
+            }
+            // Below for loop can avoid the last unwanted space.
+            // for (int j = 1; j <= i; j++) {
+            //     System.out.print(i);
+
+            //     if (j < i) {
+            //         System.out.print(" ");
+            //     }
+            // }
+            System.out.println();
+        }
+        // // Alternate best method with time complexity O(n) using string method  :
+        // for (int i = 1; i <= n; i++) {
+        // System.out.print(" ".repeat(n - i)); // string.repeat(n) repeat the string for n times.
+        // System.out.println((i + " ").repeat(i).stripTrailing()); // .stripTrailing() is used to remove white spaces from end of string.
+        // }
+
+    }
+
+    public static void palindromicPatternWithNumberPattern(int n) {
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 0; j < i; j++) {
+                System.out.print(i - j);
+            }
+            for (int j = 1; j < i; j++) {
+                System.out.print(1 + j);
+            }
+            // We can use single for loop for palindromic pattern :
+            // for (int j = 1; j <= 2 * i - 1; j++) {
+
+            //     if (j <= i) {
+            //         System.out.print(i - j + 1); 
+            //     } else {
+            //         System.out.print(j - i + 1);
+            //     }
+
+            // }
+
+            System.out.println();
+        }
+    }
+```
+
+
+
+
+# 2. Important concepts Notes :
+## 2.1. Data type in Java :
+1. Primitive Data type : byte(1 byte [-128 to -127]) , short(2 bytes) , char(2 bytes) , boolean(1 bytes) ,int(4 bytes) , long(8 bytes) , float(4 bytes) , double(8 bytes)
+2. Non-primitive Data type : String , Array , Class , Object , Interface 
+## 2.2. Type conversion , Type casting and Type promotion in expression  :
+### 2.2.1. Type conversion :
+Conversion happens when : 
+a. type compatible(e.g int -> float{possible} but int -> boolean{Not possible}) 
+b. destination type > source type.(Order of type: byte->short->int->float->long->double)
+### 2.2.2. Type casting :
+```java 
+float a = 23.12f ; 
+int b = (int) a ; // Explicit conversion
+```
+### 2.2.3. Type promotion in expression :
+1. Java automatically promotes each bytes, short , or char operand to int when evaluating an expression.
+
+```java 
+char a = 'a' ; 
+char b = 'b' ; 
+System.out.print(b-a)  // 1 since a and b in expression which are char are automatically converted into int.
+```
+
+2. If one operand is long , float or double the whole expression is promoted to long , float or double respectively.
+```java
+int a = 10 ; 
+
+float b = 20.25f ; // Writting f at the end is very important since in java decimal numbers are automatically converted into double therefore, 20.25 is double so we do 20.25f or 20.25F to make it float and save it in a float.
+
+long c = 25 ; 
+double d = 30 ; 
+
+system.out.print(a + b + c + d); // Here the final ans will be a double value since java convert all the smaller type into double then do operations in expressions. To avoid lossy conversion.
+```
+```java
+// Important question :
+byte b = 5 ; 
+
+b = b * 2 ; // Here there is an error since b * 2 is an expression which have byte and int element so it will convert expression in integer and since the RHS is integer and LHS is b which is still byte , Java will give an error of lossy conversion we have still do this by type casting such as b = (byte) (b * 2) ; will run.
+
+System.out.print(b);
 ```

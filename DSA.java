@@ -208,6 +208,67 @@
 // 7 8 9 10
 // 11 12 13 14 15 
 
+// # 1.4.8. 0-1(Binary) Triangle pattern :
+
+// 1
+// 01
+// 101
+// 0101
+// 10101
+
+// # 1.4.9. Butterfly pattern :
+
+// *      *
+// **    **
+// ***  ***
+// ********
+// ********
+// ***  ***
+// **    **
+// *      *
+
+// # 1.4.10. Solid rhombus pattern :
+
+//     *****
+//    *****
+//   ***** 
+//  ***** 
+// *****
+
+// # 1.4.11. Hollow rhombus pattern :
+
+//     *****
+//    *   *
+//   *   *
+//  *   *
+// *****
+
+// # 1.4.12. Diamond pattern :
+
+//    *
+//   ***
+//  *****
+// *******
+//  *****
+//   ***
+//    *
+
+// # 1.4.13. Number pyramid pattern :
+
+//     1 
+//    2 2 
+//   3 3 3 
+//  4 4 4 4 
+// 5 5 5 5 5
+
+// # 1.4.14. Palindromic pattern with number pattern :
+
+//     1
+//    212
+//   32123
+//  4321234
+// 543212345
+
 import java.util.Scanner;
 
 public class DSA {
@@ -221,11 +282,18 @@ public class DSA {
         // hollowRectangle(n);
         // invertedRotatedHalfPyramid(n);
         // invertedHalfPyramidWithNumber(n);
-        floydTriangle(n);
+        // floydTriangle(n);
+        // binaryTrianglePattern(n);
+        // butterflyPattern(n);
+        // solidRhombusPattern(n);
+        // hollowRhombusPattern(n);
+        // diamondPattern(n);
+        // numberPyramidPattern(n);
+        palindromicPatternWithNumberPattern(n);
 
     }
 
-    public static void invertedStar(int n) {
+    public static void invertedStarPattern(int n) {
         for (int i = n; i > 0; i--) {
             for (int j = 0; j < i; j++) {
                 System.out.print("*");
@@ -235,7 +303,7 @@ public class DSA {
         System.out.println();
     }
 
-    public static void halfPyramid(int n) {
+    public static void halfPyramidPattern(int n) {
         for (int i = 1; i <= n; i++) {
             for (int j = 1; j <= i; j++) {
                 System.out.print(j);
@@ -245,7 +313,7 @@ public class DSA {
         System.out.println();
     }
 
-    public static void characterPattern(int n) {
+    public static void characterPatternPattern(int n) {
         int tracker = 65;
         for (int i = 1; i <= n; i++) {
             for (int j = 1; j <= i; j++) {
@@ -258,7 +326,7 @@ public class DSA {
 
     }
 
-    public static void hollowRectangle(int n) {
+    public static void hollowRectanglePattern(int n) {
         for (int i = 1; i <= n; i++) {
             if (i == 1 || i == n) {
                 for (int j = 1; j <= n + 1; j++) {
@@ -277,7 +345,7 @@ public class DSA {
         }
     }
 
-    public static void invertedRotatedHalfPyramid(int n) {
+    public static void invertedRotatedHalfPyramidPattern(int n) {
         for (int i = 1; i <= n; i++) {
             for (int j = 1; j <= n - i; j++) {
                 System.out.print(" ");
@@ -290,7 +358,7 @@ public class DSA {
         System.out.println();
     }
 
-    public static void invertedHalfPyramidWithNumber(int n) {
+    public static void invertedHalfPyramidWithNumberPattern(int n) {
         int tracker = 1;
         for (int i = 1; i <= n; i++) {
             for (int j = 0; j <= n - i; j++) {
@@ -302,19 +370,168 @@ public class DSA {
         }
     }
 
-    public static void floydTriangle(int n) {
+    public static void floydTrianglePattern(int n) {
         int tracker = 1;
         for (int i = 0; i < n; i++) {
             for (int j = 1; j <= (2 * i + 1); j++) {
                 if (j % 2 == 0) {
                     System.out.print(" ");
-                    
+
                 } else {
                     System.out.print(tracker);
                     tracker++;
                 }
 
             }
+            System.out.println();
+        }
+    }
+
+    public static void binaryTrianglePattern(int n) {
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= i; j++) {
+                if ((i + j) % 2 == 0) {
+                    System.out.print("1");
+                } else {
+                    System.out.print("0");
+                }
+            }
+            System.out.println();
+        }
+
+    }
+
+    public static void butterflyPattern(int n) {
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print("*");
+            }
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= i; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+        for (int i = n; i >= 1; i--) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print("*");
+            }
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= i; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+
+    }
+
+    public static void solidRhombusPattern(int n) {
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= n; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+    }
+
+    public static void hollowRhombusPattern(int n) {
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= n; j++) {
+                if (j == 1 || j == n || i == 1 || i == n) {
+                    System.out.print("*");
+                } else {
+                    System.out.print(" ");
+                }
+            }
+            System.out.println();
+        }
+    }
+
+    public static void diamondPattern(int n) {
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= 2 * i - 1; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+        for (int i = n - 1; i >= 1; i--) {
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= 2 * i - 1; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+    }
+
+    public static void numberPyramidPattern(int n) {
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= i; j++) {
+                System.out.print(i + " ");
+            }
+            // Below for loop can avoid the last unwanted space.
+            // for (int j = 1; j <= i; j++) {
+            //     System.out.print(i);
+
+            //     if (j < i) {
+            //         System.out.print(" ");
+            //     }
+            // }
+            System.out.println();
+        }
+        // // Alternate best method with time complexity O(n) using string method  :
+        // for (int i = 1; i <= n; i++) {
+        // System.out.print(" ".repeat(n - i));
+        // System.out.println((i + " ").repeat(i).stripTrailing());
+        // }
+
+    }
+
+    public static void palindromicPatternWithNumberPattern(int n) {
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 0; j < i; j++) {
+                System.out.print(i - j);
+            }
+            for (int j = 1; j < i; j++) {
+                System.out.print(1 + j);
+            }
+            // We can use single for loop for palindromic pattern :
+            // for (int j = 1; j <= 2 * i - 1; j++) {
+
+            //     if (j <= i) {
+            //         System.out.print(i - j + 1);
+            //     } else {
+            //         System.out.print(j - i + 1);
+            //     }
+
+            // }
+
             System.out.println();
         }
     }
